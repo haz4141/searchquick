@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SearchQuick - Ultra Fast File Search</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div class="title-bar">
+    <div class="title-bar-drag">
+      <div class="app-logo">
+        <i class="fas fa-bolt"></i>
+        <span>SearchQuick</span>
+      </div>
+    </div>
+    <div class="title-bar-controls">
+      <button id="minimize-btn" class="title-btn">
+        <i class="fas fa-minus"></i>
+      </button>
+      <button id="maximize-btn" class="title-btn">
+        <i class="far fa-square"></i>
+      </button>
+      <button id="close-btn" class="title-btn close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-hard-drive"></i> Drives</h2>
+        <button id="refresh-drives" class="icon-btn" title="Refresh Drives">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+      
+      <div id="drives-list" class="drives-list">
+        <!-- Drives will be populated here -->
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="index-btn" class="primary-btn">
+          <i class="fas fa-database"></i>
+          <span>Start Indexing</span>
+        </button>
+      </div>
+
+      <div id="index-status" class="index-status hidden">
+        <div class="status-header">
+          <span class="status-text">Indexing...</span>
+          <button id="stop-index-btn" class="icon-btn danger" title="Stop Indexing">
+            <i class="fas fa-stop"></i>
+          </button>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="status-detail"></div>
+      </div>
+
+      <div class="sidebar-stats">
+        <div class="stat-item">
+          <i class="fas fa-file"></i>
+          <div class="stat-info">
+            <span class="stat-value" id="total-files">0</span>
+            <span class="stat-label">Files Indexed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credits -->
+      <div class="credits">
+        <div class="credits-logo">
+          <i class="fas fa-code"></i>
+        </div>
+        <div class="credits-text">
+          <span class="developed-by">Developed by</span>
+          <span class="company-name">HazTech Digital</span>
+          <span class="year">© 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-container">
+          <div class="search-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <input 
+            type="text" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="Type to search files instantly..."
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <div class="search-shortcuts">
+            <kbd>Ctrl</kbd> + <kbd>F</kbd>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <div class="filter-group">
+            <label>Type:</label>
+            <select id="filter-type" class="filter-select">
+              <option value="all">All</option>
+              <option value="file">Files Only</option>
+              <option value="folder">Folders Only</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Extension:</label>
+            <select id="filter-extension" class="filter-select">
+              <option value="all">All</option>
+              <option value="pdf">PDF</option>
+              <option value="doc">DOC</option>
+              <option value="docx">DOCX</option>
+              <option value="xls">XLS</option>
+              <option value="xlsx">XLSX</option>
+              <option value="txt">TXT</option>
+              <option value="jpg">JPG</option>
+              <option value="png">PNG</option>
+              <option value="mp3">MP3</option>
+              <option value="mp4">MP4</option>
+              <option value="exe">EXE</option>
+              <option value="zip">ZIP</option>
+              <option value="rar">RAR</option>
+            </select>
+          </div>
+          <button id="clear-filters" class="secondary-btn">
+            <i class="fas fa-eraser"></i> Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="results-section">
+        <div class="results-header">
+          <span class="results-count" id="results-count">Ready to search</span>
+          <div class="view-toggle">
+            <button id="view-list" class="view-btn active" title="List View">
+              <i class="fas fa-list"></i>
+            </button>
+            <button id="view-grid" class="view-btn" title="Grid View">
+              <i class="fas fa-th-large"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="welcome-screen">
+          <div class="welcome-content">
+            <div class="welcome-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h1>Welcome to SearchQuick</h1>
+            <p>Find any file on your computer in milliseconds</p>
+            <div class="welcome-steps">
+              <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">Select drives to index</div>
+              </div>
+              <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+              <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">Click "Start Indexing"</div>
+              </div>
+              <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+              <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">Search instantly!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results List -->
+        <div id="results-container" class="results-container hidden">
+          <div id="results-list" class="results-list">
+            <!-- Results will be populated here -->
+          </div>
+        </div>
+
+        <!-- No Results -->
+        <div id="no-results" class="no-results hidden">
+          <i class="fas fa-search"></i>
+          <h3>No files found</h3>
+          <p>Try a different search term or adjust your filters</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="context-menu" class="context-menu hidden">
+    <div class="context-item" data-action="open">
+      <i class="fas fa-external-link-alt"></i> Open
+    </div>
+    <div class="context-item" data-action="location">
+      <i class="fas fa-folder-open"></i> Open File Location
+    </div>
+    <div class="context-item" data-action="copy-path">
+      <i class="fas fa-copy"></i> Copy Path
+    </div>
+    <div class="context-item" data-action="copy-name">
+      <i class="fas fa-file-alt"></i> Copy Name
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
